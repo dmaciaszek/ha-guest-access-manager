@@ -1,0 +1,112 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Guest Access Manager",
+        "description": "Czasowy dostęp dla gości przez link i PIN.",
+        "data": {
+          "lock_entity": "Zamek",
+          "door_sensor": "Czujnik drzwi (opcjonalnie)",
+          "gate_entity": "Furtka (opcjonalnie)",
+          "base_url": "Publiczny adres portalu",
+          "notification_event": "Nazwa zdarzenia powiadomień",
+          "relock_minutes": "Automatyczne zaryglowanie po otwarciu przez gościa",
+          "session_minutes": "Długość sesji gościa"
+        },
+        "data_description": {
+          "door_sensor": "Pozwala poczekać na zamknięcie drzwi przed zaryglowaniem.",
+          "gate_entity": "Przełącznik (impuls) albo przycisk zwalniający furtkę.",
+          "base_url": "Adres HTTPS portalu, np. https://guest.example.com (bez ścieżki).",
+          "notification_event": "Zdarzenie z polami title, message i icon. Ustaw na nim wyzwalacz automatyzacji powiadomień.",
+          "relock_minutes": "Liczone od otwarcia przez gościa. Każde zaryglowanie je anuluje.",
+          "session_minutes": "Po tym czasie gość musi ponownie wpisać PIN."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Podaj adres https:// bez ścieżki."
+    },
+    "abort": {
+      "single_instance_allowed": "Już skonfigurowano. Możliwa jest tylko jedna konfiguracja."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Guest Access Manager",
+        "data": {
+          "lock_entity": "Zamek",
+          "door_sensor": "Czujnik drzwi (opcjonalnie)",
+          "gate_entity": "Furtka (opcjonalnie)",
+          "base_url": "Publiczny adres portalu",
+          "notification_event": "Nazwa zdarzenia powiadomień",
+          "relock_minutes": "Automatyczne zaryglowanie po otwarciu przez gościa",
+          "session_minutes": "Długość sesji gościa"
+        },
+        "data_description": {
+          "base_url": "Adres HTTPS portalu, np. https://guest.example.com (bez ścieżki).",
+          "notification_event": "Zdarzenie z polami title, message i icon. Ustaw na nim wyzwalacz automatyzacji powiadomień."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Podaj adres https:// bez ścieżki."
+    }
+  },
+  "entity": {
+    "button": {
+      "create_invitation": {
+        "name": "Utwórz zaproszenie"
+      },
+      "revoke_invitation": {
+        "name": "Unieważnij zaproszenie"
+      }
+    },
+    "datetime": {
+      "valid_from": {
+        "name": "Ważne od"
+      },
+      "valid_until": {
+        "name": "Ważne do"
+      }
+    },
+    "text": {
+      "access_hours": {
+        "name": "Godziny dostępu"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "none": "Brak zaproszenia",
+          "scheduled": "Zaplanowane",
+          "active": "Aktywne",
+          "outside_hours": "Poza godzinami dostępu",
+          "expired": "Wygasło"
+        },
+        "state_attributes": {
+          "active_sessions": {
+            "name": "Aktywne sesje"
+          },
+          "relock_at": {
+            "name": "Automatyczne zaryglowanie o"
+          },
+          "last_guest_access": {
+            "name": "Ostatnia akcja gościa"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "create_invitation": {
+      "name": "Utwórz zaproszenie",
+      "description": "Tworzy nowy link i PIN dla gościa (poprzednie przestają działać) i je zwraca."
+    },
+    "revoke_invitation": {
+      "name": "Unieważnij zaproszenie",
+      "description": "Natychmiast unieważnia link i PIN gościa."
+    }
+  }
+}

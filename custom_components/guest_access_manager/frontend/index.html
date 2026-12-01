@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>…</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main class="card">
+    <h1 id="title"></h1>
+
+    <section id="view-pin" hidden>
+      <form id="pin-form" autocomplete="off">
+        <label for="pin" id="pin-label"></label>
+        <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*"
+               maxlength="12" autocomplete="one-time-code" required>
+        <button type="submit" id="pin-submit" class="primary"></button>
+      </form>
+    </section>
+
+    <section id="view-main" hidden>
+      <p id="lock-state" class="state"></p>
+      <p id="door-state" class="sub" hidden></p>
+      <div class="actions">
+        <button id="btn-unlock" class="primary" data-action="unlock"></button>
+        <button id="btn-lock" data-action="lock"></button>
+        <button id="btn-gate" data-action="gate" hidden></button>
+      </div>
+    </section>
+
+    <section id="view-closed" hidden>
+      <p id="closed-text"></p>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

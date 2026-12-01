@@ -1,0 +1,112 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Guest Access Manager",
+        "description": "Time-limited access for guests through a link and a PIN.",
+        "data": {
+          "lock_entity": "Lock",
+          "door_sensor": "Door sensor (optional)",
+          "gate_entity": "Gate (optional)",
+          "base_url": "Public portal URL",
+          "notification_event": "Notification event name",
+          "relock_minutes": "Automatic relock after guest unlock",
+          "session_minutes": "Guest session length"
+        },
+        "data_description": {
+          "door_sensor": "Used to wait for the door to close before relocking.",
+          "gate_entity": "A switch (pulse) or a button that releases the gate.",
+          "base_url": "HTTPS address of the guest portal, e.g. https://guest.example.com (no path).",
+          "notification_event": "Event fired with title, message and icon. Trigger your notification automation on it.",
+          "relock_minutes": "Counted from the guest's unlock. Any lock action cancels it.",
+          "session_minutes": "After this time the guest must enter the PIN again."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an https:// address without a path."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured. Only a single configuration is possible."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Guest Access Manager",
+        "data": {
+          "lock_entity": "Lock",
+          "door_sensor": "Door sensor (optional)",
+          "gate_entity": "Gate (optional)",
+          "base_url": "Public portal URL",
+          "notification_event": "Notification event name",
+          "relock_minutes": "Automatic relock after guest unlock",
+          "session_minutes": "Guest session length"
+        },
+        "data_description": {
+          "base_url": "HTTPS address of the guest portal, e.g. https://guest.example.com (no path).",
+          "notification_event": "Event fired with title, message and icon. Trigger your notification automation on it."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an https:// address without a path."
+    }
+  },
+  "entity": {
+    "button": {
+      "create_invitation": {
+        "name": "Create invitation"
+      },
+      "revoke_invitation": {
+        "name": "Revoke invitation"
+      }
+    },
+    "datetime": {
+      "valid_from": {
+        "name": "Valid from"
+      },
+      "valid_until": {
+        "name": "Valid until"
+      }
+    },
+    "text": {
+      "access_hours": {
+        "name": "Access hours"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "none": "No invitation",
+          "scheduled": "Scheduled",
+          "active": "Active",
+          "outside_hours": "Outside access hours",
+          "expired": "Expired"
+        },
+        "state_attributes": {
+          "active_sessions": {
+            "name": "Active sessions"
+          },
+          "relock_at": {
+            "name": "Automatic relock at"
+          },
+          "last_guest_access": {
+            "name": "Last guest action"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "create_invitation": {
+      "name": "Create invitation",
+      "description": "Creates a new guest link and PIN (the previous ones stop working) and returns them."
+    },
+    "revoke_invitation": {
+      "name": "Revoke invitation",
+      "description": "Invalidates the guest link and PIN immediately."
+    }
+  }
+}

@@ -1,0 +1,122 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1c1f24;
+  --muted: #5f6672;
+  --accent: #1f6feb;
+  --accent-text: #ffffff;
+  --border: #d5d9e0;
+  --ok: #1a7f37;
+  --err: #c62828;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --card: #1b1e24;
+    --text: #eceff4;
+    --muted: #a3aab5;
+    --accent: #4c8dff;
+    --border: #353a44;
+    --ok: #4cc06a;
+    --err: #ff6b6b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 22px;
+}
+
+h1 {
+  margin: 0 0 22px;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+form, .actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label { color: var(--muted); font-size: 0.95rem; }
+
+input {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+button:disabled { opacity: 0.55; cursor: progress; }
+
+.state {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.sub {
+  margin: 0 0 18px;
+  text-align: center;
+  color: var(--muted);
+}
+
+#message {
+  min-height: 1.5em;
+  margin: 18px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+#message.ok { color: var(--ok); }
+#message.err { color: var(--err); }
+
+[hidden] { display: none !important; }
