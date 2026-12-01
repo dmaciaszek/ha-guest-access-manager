@@ -16,7 +16,7 @@
         "data_description": {
           "door_sensor": "Pozwala poczekać na zamknięcie drzwi przed zaryglowaniem.",
           "gate_entity": "Przełącznik (impuls) albo przycisk zwalniający furtkę.",
-          "base_url": "Adres HTTPS portalu, np. https://guest.example.com (bez ścieżki).",
+          "base_url": "Adres HTTPS portalu gościa, bez ścieżki (np. subdomena dla gości).",
           "notification_event": "Zdarzenie z polami title, message i icon. Ustaw na nim wyzwalacz automatyzacji powiadomień.",
           "relock_minutes": "Liczone od otwarcia przez gościa. Każde zaryglowanie je anuluje.",
           "session_minutes": "Po tym czasie gość musi ponownie wpisać PIN."
@@ -24,7 +24,7 @@
       }
     },
     "error": {
-      "invalid_url": "Podaj adres https:// bez ścieżki."
+      "invalid_url": "Podaj adres HTTPS bez ścieżki."
     },
     "abort": {
       "single_instance_allowed": "Już skonfigurowano. Możliwa jest tylko jedna konfiguracja."
@@ -44,13 +44,13 @@
           "session_minutes": "Długość sesji gościa"
         },
         "data_description": {
-          "base_url": "Adres HTTPS portalu, np. https://guest.example.com (bez ścieżki).",
+          "base_url": "Adres HTTPS portalu gościa, bez ścieżki (np. subdomena dla gości).",
           "notification_event": "Zdarzenie z polami title, message i icon. Ustaw na nim wyzwalacz automatyzacji powiadomień."
         }
       }
     },
     "error": {
-      "invalid_url": "Podaj adres https:// bez ścieżki."
+      "invalid_url": "Podaj adres HTTPS bez ścieżki."
     }
   },
   "entity": {
